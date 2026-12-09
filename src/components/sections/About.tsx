@@ -35,7 +35,7 @@ export default function About() {
         <div className="agrid">
           <div className="abrief" id="abrief">
             <p className="lead">
-              DOOMS NIGHT is a seven-day build event by GDG on Campus NSEC. The old systems are gone. You get a blank grid, a classified brief and a deadline.
+              DOOMSNIGHT is a seven-day build event by GDG on Campus NSEC. The old systems are gone. You get a blank grid, a classified brief and a deadline.
             </p>
             <p className="lead">
               Pick a problem. Assemble your crew. Ship something that works when everything else doesn't.

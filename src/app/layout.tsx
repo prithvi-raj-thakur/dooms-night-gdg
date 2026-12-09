@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'DOOMS NIGHT — GDG on Campus NSEC · 14–20 Dec 2026',
+  title: 'DOOMSNIGHT — GDG on Campus NSEC · 14–20 Dec 2026',
   description:
-    "DOOMS NIGHT — the world isn't ending. It's being rebuilt. A week-long build event by GDG on Campus NSEC, 14–20 December 2026.",
+    "DOOMSNIGHT — the world isn't ending. It's being rebuilt. A week-long build event by GDG on Campus NSEC, 14–20 December 2026.",
   icons: {
     icon: [
       { url: '/favicon.ico?v=3', type: 'image/x-icon' },

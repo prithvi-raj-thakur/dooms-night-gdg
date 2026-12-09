@@ -105,7 +105,8 @@ body.hov #cur{opacity:0}
 #menu a.ml:hover span{color:var(--g)}
 #menu .mf{margin-top:30px;font:400 11px var(--mono);color:var(--mut);letter-spacing:.2em}
 @media (max-width:1100px){.links{display:none}}
-@media (max-width:1380px){#burger{display:block}}@media (max-width:1100px){#nav .btn{display:none}}
+@media (max-width:1380px){#burger{display:block}}
+@media (max-width:900px){#sndl{display:none}#snd{padding:10px 8px}.nr{gap:8px}#nav .btn{padding:10px 14px;font-size:10px;letter-spacing:.12em}.logo{font-size:19px;gap:8px}}
 
 /* hud */
 #hud{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:800;font:400 10px var(--mono);letter-spacing:.2em;color:var(--mut);writing-mode:vertical-rl;display:flex;gap:16px;align-items:center;opacity:0}

@@ -8,7 +8,7 @@ export default function Footer() {
         </div>
         <div className="fg">
           <div>
-            <h5>DOOMS NIGHT</h5>
+            <h5>DOOMSNIGHT</h5>
             <p>
               A week-long build event by GDG on Campus NSEC.
               <br />

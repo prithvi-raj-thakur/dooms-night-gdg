@@ -5,7 +5,7 @@ export default function Nav() {
       <header id="nav">
         <a href="#hero" className="logo" data-go="#hero">
           <i></i>
-          DOOMS NIGHT
+          DOOMSNIGHT
         </a>
         <nav className="links" id="links">
           <a href="#about" data-go="#about" data-scr data-snd>About</a>

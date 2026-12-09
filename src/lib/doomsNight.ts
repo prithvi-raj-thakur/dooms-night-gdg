@@ -301,7 +301,7 @@ function split(el,chars=true){const html=el.innerHTML;const walk=(node,out)=>{no
    BUILD DYNAMIC CONTENT
    ===================================================================== */
 // marquee
-const MQ=['The world isn\'t ending','It\'s being rebuilt','Dooms Night 2026','GDG on Campus NSEC','14—20 December'];
+const MQ=['The world isn\'t ending','It\'s being rebuilt','DoomsNight 2026','GDG on Campus NSEC','14—20 December'];
 $$('[data-mq]').forEach((m,k)=>{const row=MQ.map((t,i)=>`<span class="${(i+k)%2?'o':''}">${t}</span>`).join('');m.innerHTML=row+row+row+row;});
 
 // archive
@@ -688,7 +688,7 @@ function buildScroll(){
 
   // submission: steps cascade + terminal typing
   gsap.from('.step',{x:-60,opacity:0,duration:1,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#steps',start:'top 85%',once:true}});
-  ScrollTrigger.create({trigger:'#subterm',start:'top 85%',once:true,onEnter:()=>typeLines('#subterm',['$ mission.init --event "DOOMS NIGHT"','> window ........ 14–20 DEC 2026','> status ......... AWAITING UPLOAD','> verifying requirements below...','',''],'#subterm')});
+  ScrollTrigger.create({trigger:'#subterm',start:'top 85%',once:true,onEnter:()=>typeLines('#subterm',['$ mission.init --event "DOOMSNIGHT"','> window ........ 14–20 DEC 2026','> status ......... AWAITING UPLOAD','> verifying requirements below...','',''],'#subterm')});
   gsap.from('#ck li',{opacity:0,x:30,stagger:.08,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'#ck',start:'top 90%',once:true}});
 
   // finale: lines clip, rings scrub, transition bolt
@@ -734,7 +734,7 @@ $$('.ac').forEach(c=>tilt(c,6));
 /* hero: split chars for proximity displacement, reveal layer, 3D tilt */
 $$('[data-chars]').forEach(el=>{const t=el.textContent;el.textContent='';[...t].forEach(ch=>{const c=document.createElement('span');c.className='hc';c.textContent=ch;el.appendChild(c);});});
 (function heroFX(){
-  const hr=$('#hreveal'),rows=[];const words=['THE WORLD ISN\'T ENDING','IT\'S BEING REBUILT','DOOMS NIGHT 2026','GDG ON CAMPUS NSEC','SIGNAL 0.78','GRID OFFLINE','REBOOT SEQUENCE','14-20 DEC'];
+  const hr=$('#hreveal'),rows=[];const words=['THE WORLD ISN\'T ENDING','IT\'S BEING REBUILT','DOOMSNIGHT 2026','GDG ON CAMPUS NSEC','SIGNAL 0.78','GRID OFFLINE','REBOOT SEQUENCE','14-20 DEC'];
   for(let i=0;i<46;i++){let line='';const off=(i*7)%words.length;for(let k=0;k<9;k++)line+=words[(off+k)%words.length]+'   //   ';rows.push(`<div style="margin-left:${-((i*53)%260)}px">${line}</div>`);}
   hr.innerHTML=rows.join('');
   if(RM||COARSE)return;
@@ -791,8 +791,8 @@ function enter(sound){
   // glitch RGB split on title scroll hover
   const mega=$('#mega');if(RM)$('#hvw').classList.add('on');mega.addEventListener('pointerenter',()=>{Snd.glitch();gsap.fromTo(mega,{skewX:0},{skewX:-6,duration:.08,yoyo:true,repeat:3,ease:'none',onComplete:()=>gsap.set(mega,{skewX:0})});});
 }
-$('#enterS').addEventListener('click',()=>enter(true));
-$('#enterQ').addEventListener('click',()=>enter(false));
+$('#enterS')?.addEventListener('click',()=>enter(true));
+$('#enterQ')?.addEventListener('click',()=>enter(false));
 if(RM){gsap.set('#nav',{y:0});}
 
 // hero video: pause when offscreen
@@ -827,7 +827,7 @@ $('#hudt').textContent=pad(SECS.length);
 SECS.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:self=>{if(!self.isActive)return;hudn.textContent=pad(i+1);scramble(hudl,s.dataset.name.toUpperCase(),.5);setActive(s.id==='hero'?'':s.id);if(entered&&i>0&&!LITE)Snd.swell();const lv={hero:.8,about:.45,archive:.5,chronicle:.6,timeline:.6,problems:.85,speakers:.5,mentorship:.55,evaluation:.65,submission:.75,judges:.55,prizes:.85,sponsors:.5,incursion:.9,finale:1}[s.id]||.5;Snd.setInten(lv);if(entered){Snd.setMode({hero:'war',about:'eerie',archive:'eerie',chronicle:'dread',timeline:'cyber',problems:'war',speakers:'eerie',mentorship:'cyber',evaluation:'dread',submission:'cyber',judges:'dread',prizes:'war',sponsors:'eerie',incursion:'war',finale:'war'}[s.id]||'dread');if(!LITE){Snd.stinger(i);glitchBars(3,.6);shake(.35);}}storm.inten=lv;storm.tgt=Math.max(.5,lv);Snd.setStorm(.4+lv*.6);}}));
 gsap.to('#hudv',{scaleY:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
 })();
-runBoot();
+if($('#boot'))runBoot();
 document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 addEventListener('load',()=>ScrollTrigger.refresh());
 let rzt;addEventListener('resize',()=>{clearTimeout(rzt);rzt=setTimeout(()=>{ScrollTrigger.refresh();},200);});
