@@ -35,7 +35,7 @@ export const CONFIG: any={
     {rank:'03',title:'Second Runner-up',reward:'To be announced',perks:[]}],
     extra:'Special track awards — to be announced'},
   // SPONSORS — add {name:'', logo:'path-or-url', url:''} to any tier. Empty slots show a placeholder.
-  sponsors:{org:[{name:'GDG on Campus NSEC',logo:'/gdg-nsec-logo.png',url:''}],title:[],assoc:[],comm:[]},
+  sponsors:{org:[{name:'GDG on Campus NSEC',logo:'/gdg-nsec-logo.png',url:''}],title:[],assoc:[],comm:[{name:'Sourcify',logo:'/partners/sourcify.png',url:''}]},
   sponsorSlots:{org:1,title:1,assoc:3,comm:4},
   sponsorUrl:'',                           // <- link / mailto: for 'Become a Partner'
   archive:[
