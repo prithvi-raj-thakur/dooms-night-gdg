@@ -18,6 +18,8 @@ export default function Nav() {
           {' '}
           <a href="#sponsors" data-go="#sponsors" data-scr data-snd>Partners</a>
           {' '}
+          <a href="#faq" data-go="#faq" data-scr data-snd>FAQ</a>
+          {' '}
           <span className="ind" id="ind"></span>
         </nav>
         <div className="nr">
@@ -67,6 +69,10 @@ export default function Nav() {
         {' '}
         <a className="ml" href="#submission" data-go="#submission">
           <span>Submit</span>
+        </a>
+        {' '}
+        <a className="ml" href="#faq" data-go="#faq">
+          <span>FAQ</span>
         </a>
         <div className="mf">GDG ON CAMPUS NSEC // 14–20 DEC 2026</div>
       </div>

@@ -39,6 +39,7 @@ export default function Footer() {
             <a href="#prizes" data-go="#prizes">Prizes</a>
             <a href="#sponsors" data-go="#sponsors">Partners</a>
             <a href="#submission" data-go="#submission">Submission</a>
+            <a href="#faq" data-go="#faq">FAQ</a>
             <a data-act="register" href="#">Register</a>
           </div>
           <div>

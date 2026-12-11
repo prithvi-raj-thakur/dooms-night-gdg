@@ -72,5 +72,13 @@ export const CONFIG: any={
     {t:'Push to GitHub',d:'Public repository, clean README, commit history intact.'},
     {t:'File your report',d:'Submit the repository link through the Google Form.'}
   ],
-  requirements:['Public GitHub repository','README with problem statement, approach and setup steps','Working demo or prototype','Team member names and contact details','Submitted through the official Google Form before the deadline']
+  requirements:['Public GitHub repository','README with problem statement, approach and setup steps','Working demo or prototype','Team member names and contact details','Submitted through the official Google Form before the deadline'],
+  faqs:[
+    {q:'Who can participate?',a:'Both first-time AI/ML beginners and intermediate builders.'},
+    {q:'Is there a separate track for beginners?',a:'Yes, a dedicated Beginners Track is included.'},
+    {q:'What is the maximum team size?',a:'4 members.'},
+    {q:'Is it offline or online?',a:'100% online across all 7 days.'},
+    {q:'Do we get guidance if we get stuck?',a:'Yes, through 3 speaker sessions, a dedicated 2-hour live mentoring session, and ongoing mentor support.'},
+    {q:'How does evaluation work?',a:'All submissions go through the 1st Screening on Friday, 18 Dec. The Top 30 teams qualify for the final live presentation (8-min demo + 2-min Q&A) on Saturday, 19 Dec.'}
+  ]
 };

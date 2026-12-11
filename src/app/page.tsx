@@ -18,6 +18,7 @@ import Judges from '@/components/sections/Judges';
 import Prizes from '@/components/sections/Prizes';
 import Sponsors from '@/components/sections/Sponsors';
 import Submission from '@/components/sections/Submission';
+import Faq from '@/components/sections/Faq';
 import Finale from '@/components/sections/Finale';
 
 export default function Page() {
@@ -42,6 +43,7 @@ export default function Page() {
         <Prizes />
         <Sponsors />
         <Submission />
+        <Faq />
         <Finale />
       </main>
       <Footer />

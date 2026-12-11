@@ -467,6 +467,23 @@ $$('.ev').forEach(r=>{r.addEventListener('pointerenter',()=>hotEv(+r.dataset.i))
 $('#steps').innerHTML=CONFIG.steps.map((s,i)=>`<div class="step"><div class="sn">${pad(i+1)}</div><div><h4>${s.t}</h4><p>${s.d}</p></div></div>`).join('');
 $('#ck').innerHTML=CONFIG.requirements.map(r=>`<li><button><i></i><span>${r}</span></button></li>`).join('');
 $$('#ck li').forEach(li=>li.addEventListener('click',()=>{li.classList.toggle('d');const n=$$('#ck li.d').length;if(n===CONFIG.requirements.length){Snd.hit();toast('All requirements locked — ready to submit');gsap.fromTo('#flash',{opacity:.2},{opacity:0,duration:.6});}}));
+
+// faq
+const fql=$('#fql');
+if(fql&&CONFIG.faqs){
+  CONFIG.faqs.forEach((f,i)=>{
+    const item=document.createElement('article');
+    item.className='fqi'+(i===0?' open':'');
+    item.innerHTML=`<button type="button" class="fqq" aria-expanded="${i===0?'true':'false'}"><span class="ix">${pad(i+1)}</span><span class="qt">${f.q}</span><span class="fqp" aria-hidden="true"><i></i><i></i></span></button><div class="fqa"><div class="fqa-in"><p>${f.a}</p></div></div>`;
+    const btn=$('.fqq',item);
+    btn.addEventListener('click',()=>{
+      const was=item.classList.contains('open');
+      $$('.fqi',fql).forEach(x=>{x.classList.remove('open');$('.fqq',x)?.setAttribute('aria-expanded','false');});
+      if(!was){item.classList.add('open');btn.setAttribute('aria-expanded','true');if(!LITE)Snd.glitch();}
+    });
+    fql.appendChild(item);
+  });
+}
 // act links
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){e.preventDefault();act(a.dataset.act);}});
 
@@ -695,6 +712,9 @@ function buildScroll(){
   ScrollTrigger.create({trigger:'#subterm',start:'top 85%',once:true,onEnter:()=>typeLines('#subterm',['$ mission.init --event "DOOMSNIGHT"','> window ........ 14–20 DEC 2026','> status ......... AWAITING UPLOAD','> verifying requirements below...','',''],'#subterm')});
   gsap.from('#ck li',{opacity:0,x:30,stagger:.08,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'#ck',start:'top 90%',once:true}});
 
+  // faq: staggered reveal
+  gsap.from('.fqi',{y:40,opacity:0,duration:.9,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'#fql',start:'top 88%',once:true}});
+
   // finale: lines clip, rings scrub, transition bolt
   gsap.from('#fh .ln',{yPercent:100,opacity:0,rotate:3,duration:1.3,stagger:.14,ease:'expo.out',scrollTrigger:{trigger:'#fh',start:'top 80%',once:true,onEnter:()=>{if(!LITE){bolt(true);Snd.hit();}}}});
   gsap.to('#frings',{rotation:120,scale:1.25,ease:'none',scrollTrigger:{trigger:'#finale',start:'top bottom',end:'bottom top',scrub:true}});
@@ -811,7 +831,7 @@ function glitchBars(n=4,power=1){if(RM||LITE)return;gb.slice(0,n).forEach(b=>{co
 function chroma(p){const m=$('#mega');if(LITE||!m||RM||scrollY>innerHeight)return;m.classList.add('chroma');gsap.fromTo(m,{'--ch':10+p*22},{'--ch':0,duration:.7,ease:'steps(7)',onComplete:()=>m.classList.remove('chroma')});}
 const _strike=strike;strike=function(o){const d=_strike(o);const p=(o&&o.power!=null)?o.power:.6;if(p>.45){glitchBars(2+Math.round(p*3),p);chroma(p);if(p>.85){setTimeout(()=>glitchBars(3,1),160);}}return d;};
 // hover / click / move sounds on everything
-const HOV='a,.btn,.pc,.ac,.sp,.tli,.step,#snd,.ev,#ck li,.ch';let lastHov=null;
+const HOV='a,.btn,.pc,.ac,.sp,.tli,.step,.fqq,#snd,.ev,#ck li,.ch';let lastHov=null;
 document.addEventListener('pointerover',e=>{if(!entered)return;const t=e.target.closest(HOV);if(t&&t!==lastHov){lastHov=t;if(!COARSE)Snd.hov();if(t.matches('.btn,.pc'))glitchBars(1,.2);}else if(!t)lastHov=null;},{passive:true});
 document.addEventListener('pointerdown',e=>{if(!entered)return;if(COARSE||LITE){if(e.target.closest('.btn,a,#snd,#burger'))Snd.click();return;}const r=Math.random();if(e.target.closest('.btn,a'))Snd.zap();else r<.5?Snd.clang():Snd.click();},{passive:true});
 // geiger counter tied to pointer speed, whoosh tied to scroll distance
@@ -828,7 +848,7 @@ buildScroll();
 // section hud + active
 const SECS=$$('main section');const hudn=$('#hudn'),hudl=$('#hudl');
 $('#hudt').textContent=pad(SECS.length);
-SECS.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:self=>{if(!self.isActive)return;hudn.textContent=pad(i+1);scramble(hudl,s.dataset.name.toUpperCase(),.5);setActive(s.id==='hero'?'':s.id);if(entered&&i>0&&!LITE)Snd.swell();const lv={hero:.8,about:.45,archive:.5,chronicle:.6,timeline:.6,problems:.85,speakers:.5,mentorship:.55,evaluation:.65,submission:.75,judges:.55,prizes:.85,sponsors:.5,incursion:.9,finale:1}[s.id]||.5;Snd.setInten(lv);if(entered){Snd.setMode({hero:'war',about:'eerie',archive:'eerie',chronicle:'dread',timeline:'cyber',problems:'war',speakers:'eerie',mentorship:'cyber',evaluation:'dread',submission:'cyber',judges:'dread',prizes:'war',sponsors:'eerie',incursion:'war',finale:'war'}[s.id]||'dread');if(!LITE){Snd.stinger(i);glitchBars(3,.6);shake(.35);}}storm.inten=lv;storm.tgt=Math.max(.5,lv);Snd.setStorm(.4+lv*.6);}}));
+SECS.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:self=>{if(!self.isActive)return;hudn.textContent=pad(i+1);scramble(hudl,s.dataset.name.toUpperCase(),.5);setActive(s.id==='hero'?'':s.id);if(entered&&i>0&&!LITE)Snd.swell();const lv={hero:.8,about:.45,archive:.5,chronicle:.6,timeline:.6,problems:.85,speakers:.5,mentorship:.55,evaluation:.65,submission:.75,judges:.55,prizes:.85,sponsors:.5,faq:.55,incursion:.9,finale:1}[s.id]||.5;Snd.setInten(lv);if(entered){Snd.setMode({hero:'war',about:'eerie',archive:'eerie',chronicle:'dread',timeline:'cyber',problems:'war',speakers:'eerie',mentorship:'cyber',evaluation:'dread',submission:'cyber',judges:'dread',prizes:'war',sponsors:'eerie',faq:'cyber',incursion:'war',finale:'war'}[s.id]||'dread');if(!LITE){Snd.stinger(i);glitchBars(3,.6);shake(.35);}}storm.inten=lv;storm.tgt=Math.max(.5,lv);Snd.setStorm(.4+lv*.6);}}));
 gsap.to('#hudv',{scaleY:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
 })();
 if($('#boot'))runBoot();
