@@ -445,8 +445,9 @@ for(let i=0;i<nSp;i++){const s=CONFIG.speakers[i]||{name:'To Be Revealed',role:'
   const st=$('#stiers');[['Organizers','org','t1'],['Sponsors','title','t2'],['Community Partners','comm','t3']].forEach(([lab,k,cls])=>{
     const n=Math.max((CONFIG.sponsors[k]||[]).length,CONFIG.sponsorSlots[k]||0);if(!n)return;const w=document.createElement('div');
     w.innerHTML=`<div class="stl">${lab}</div><div class="sgrid ${cls}"></div>`;const g=$('.sgrid',w);
-    for(let i=0;i<n;i++){const sp=(CONFIG.sponsors[k]||[])[i];const d=document.createElement(sp&&sp.url?'a':'div');d.className='slot'+(k==='org'?' org':'');if(sp&&sp.url){d.href=sp.url;d.target='_blank';d.rel='noopener';}
-      d.innerHTML=sp?(sp.logo?`<img loading="lazy" src="${sp.logo}" alt="${sp.name||''}">`:sp.name):'To Be Announced';g.appendChild(d);}
+    for(let i=0;i<n;i++){const sp=(CONFIG.sponsors[k]||[])[i];const d=document.createElement(sp&&sp.url?'a':'div');d.className='slot'+(k==='org'?' org':'')+(sp&&sp.showName?' named':'');if(sp&&sp.url){d.href=sp.url;d.target='_blank';d.rel='noopener';}
+      d.innerHTML=sp?(sp.logo?`<img loading="lazy" src="${sp.logo}" alt="${sp.name||''}">${sp.showName&&sp.name?`<span class="sname">${sp.name}</span>`:''}`:sp.name):'To Be Announced';g.appendChild(d);}
+    if(k==='comm')w.insertAdjacentHTML('beforeend','<div class="smore">More to be revealed</div>');
     st.appendChild(w);});
   const jh=()=>{const p=$('.jp');if(p)p.style.setProperty('--jh',p.clientHeight+'px');};jh();addEventListener('resize',jh);})();
 
@@ -654,8 +655,11 @@ function buildScroll(){
   mm.add('(max-width:900px)',()=>{$$('.tli').forEach(t=>{gsap.from(t,{y:80,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 88%',once:true}});ScrollTrigger.create({trigger:t,start:'top 65%',end:'bottom 35%',toggleClass:{targets:t,className:'on'}});});});
 
   // problems: staggered unlock from random order + tilt
-  if(MOBV)(function vaultMob(){const N=nPS,r=$('#ring3d');let cur=-1,raf=0;const cards=$$('.pw');
-    const setI=i=>{if(i===cur)return;cur=i;cards.forEach((p,k)=>p.classList.toggle('front',k===i));$('#psidx').textContent=pad(i+1);const t=CONFIG.problems[i]?CONFIG.problems[i].title:'Classified';$('#psds').innerHTML=DS(t);$('#psen').textContent=t;};
+  if(MOBV)(function vaultMob(){const N=nPS,r=$('#ring3d'),prev=$('#psPrev'),next=$('#psNext');let cur=-1,raf=0;const cards=$$('.pw');
+    const setI=i=>{if(i===cur)return;cur=i;cards.forEach((p,k)=>p.classList.toggle('front',k===i));$('#psidx').textContent=pad(i+1);const t=CONFIG.problems[i]?CONFIG.problems[i].title:'Classified';$('#psds').innerHTML=DS(t);$('#psen').textContent=t;if(prev)prev.disabled=i<=0;if(next)next.disabled=i>=N-1;};
+    const go=i=>{const c=cards[clamp(i,0,N-1)];if(!c)return;r.scrollTo({left:c.offsetLeft-(r.clientWidth-c.offsetWidth)/2,behavior:'smooth'});};
+    prev?.addEventListener('click',()=>go(cur-1));
+    next?.addEventListener('click',()=>go(cur+1));
     const upd=()=>{raf=0;const mid=r.scrollLeft+r.clientWidth/2;let b=0,bd=1e9;cards.forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;b=k;}});setI(b);};
     r.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});setI(0);
     ScrollTrigger.create({trigger:'#problems',start:'top 60%',end:'bottom 30%',onToggle:s=>{if(s.isActive&&entered){storm.tgt=1;strike({power:.6,dist:.3});}else storm.tgt=.7;}});

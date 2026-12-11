@@ -35,7 +35,7 @@ export const CONFIG: any={
     {rank:'03',title:'Second Runner-up',reward:'To be announced',perks:[]}],
     extra:'Special track awards — to be announced'},
   // SPONSORS — add {name:'', logo:'path-or-url', url:''} to any tier. Empty slots show a placeholder.
-  sponsors:{org:[{name:'GDG on Campus NSEC',logo:'/gdg-nsec-logo.png',url:''}],title:[],comm:[{name:'Sourcify',logo:'/partners/sourcify.png',url:''}]},
+  sponsors:{org:[{name:'GDG on Campus NSEC',logo:'/gdg-nsec-logo.png',url:''}],title:[],comm:[{name:'Sourcify',logo:'/partners/sourcify.png',url:'https://linktr.ee/SourcifyIN'},{name:'HackerRank Campus Crew - AEC',logo:'/partners/hackerrank-aec.png',url:'https://www.linkedin.com/company/hackerrank-campus-crew-aec10/',showName:true},{name:'GDGC RCCIIT',logo:'/partners/gdgc-rcciit.png',url:'https://www.linkedin.com/company/gdgc-rcciit/'},{name:'C0DE Developers Community',logo:'/partners/c0de.png',url:'https://www.linkedin.com/company/c0de-developers-community/'}]},
   sponsorSlots:{org:1,title:3,comm:4},
   sponsorUrl:'',                           // <- link / mailto: for 'Become a Partner'
   archive:[

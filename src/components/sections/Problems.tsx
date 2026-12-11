@@ -33,6 +33,18 @@ export default function Problems() {
               {" / "}
               <span id="pstot">12</span>
             </b>
+            <div className="psnav" aria-label="Browse problem statements">
+              <button type="button" id="psPrev" aria-label="Previous problem statement">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" id="psNext" aria-label="Next problem statement">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
             <div className="dsc">
               <div id="psds"></div>
               <span id="psen"></span>

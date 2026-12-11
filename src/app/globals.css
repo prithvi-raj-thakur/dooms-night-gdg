@@ -530,6 +530,12 @@ html,body{background:#050505}
 .psinfo{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(22px,5vh,50px);z-index:6;display:flex;justify-content:space-between;align-items:flex-end;font:400 11px var(--mono);letter-spacing:.28em;color:var(--mut);text-transform:uppercase;pointer-events:none}
 .psinfo b{white-space:nowrap;font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,6vw,5.5rem);line-height:.85;letter-spacing:0;color:var(--w)}
 .psinfo b em{color:var(--g);font-style:normal}
+.psnav{display:none;gap:10px;pointer-events:auto}
+.psnav button{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(6,10,6,.85);color:var(--g);transition:border-color .25s,background .25s,opacity .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.psnav button:active{background:var(--g);color:var(--bg);border-color:var(--g)}
+.psnav button:disabled{opacity:.3;pointer-events:none}
+.psnav svg{width:18px;height:18px}
+.ps.mob .psnav{display:inline-flex}
 .ps.mob{height:auto;min-height:0;overflow:hidden;padding:0 0 64px}
 .ps.mob .psrig{height:auto;padding:92px var(--pad) 0}
 .ps.mob .pshead{flex-direction:column;gap:18px}
@@ -667,6 +673,10 @@ html.lite .fln .o{-webkit-text-stroke-width:1.4px}
 .sgrid.t1 .slot{height:clamp(150px,25vh,240px)}
 .slot:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.04)}
 .slot img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.slot.named{flex-direction:column;gap:10px;padding:14px 16px}
+.slot.named img{max-height:66%}
+.slot.named .sname{font:700 10px/1.3 var(--mono);letter-spacing:.14em;color:var(--w);text-align:center}
+.smore{margin-top:clamp(10px,1.6vw,20px);border:1px dashed rgba(255,255,255,.22);padding:18px 22px;text-align:center;font:700 10px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 .slot.org{border-style:solid;border-color:rgba(57,255,20,.35);background:rgba(10,24,10,.25)}
 .slot.org:hover{border-color:var(--g);background:rgba(10,42,7,.35)}
 .slot.org img{max-width:90%;max-height:85%;object-fit:contain;filter:none}
