@@ -445,7 +445,7 @@ for(let i=0;i<nSp;i++){const s=CONFIG.speakers[i]||{name:'To Be Revealed',role:'
   const st=$('#stiers');[['Organizers','org','t1'],['Sponsors','title','t2'],['Community Partners','comm','t3']].forEach(([lab,k,cls])=>{
     const n=Math.max((CONFIG.sponsors[k]||[]).length,CONFIG.sponsorSlots[k]||0);if(!n)return;const w=document.createElement('div');
     w.innerHTML=`<div class="stl">${lab}</div><div class="sgrid ${cls}"></div>`;const g=$('.sgrid',w);
-    for(let i=0;i<n;i++){const sp=(CONFIG.sponsors[k]||[])[i];const d=document.createElement(sp&&sp.url?'a':'div');d.className='slot'+(k==='org'?' org':'')+(sp&&sp.showName?' named':'');if(sp&&sp.url){d.href=sp.url;d.target='_blank';d.rel='noopener';}
+    for(let i=0;i<n;i++){const sp=(CONFIG.sponsors[k]||[])[i];const d=document.createElement(sp&&sp.url?'a':'div');d.className='slot'+(k==='org'?' org':'')+(sp&&sp.showName?' named':'')+(sp&&sp.compact?' compact':'');if(sp&&sp.url){d.href=sp.url;d.target='_blank';d.rel='noopener';}
       d.innerHTML=sp?(sp.logo?`<img loading="lazy" src="${sp.logo}" alt="${sp.name||''}">${sp.showName&&sp.name?`<span class="sname">${sp.name}</span>`:''}`:sp.name):'To Be Announced';g.appendChild(d);}
     if(k==='comm')w.insertAdjacentHTML('beforeend','<div class="smore">More to be revealed</div>');
     st.appendChild(w);});
