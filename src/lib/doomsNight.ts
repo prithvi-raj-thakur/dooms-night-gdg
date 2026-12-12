@@ -326,7 +326,7 @@ function dsGlyph(ch){if(DSG[ch])return DSG[ch];let seed=ch.charCodeAt(0)*7919+10
   const t=r();const extra=t>.66?`<circle cx="${px[Math.floor(r()*12)][0]}" cy="${28}" r="1.5"/>`:t>.33?`<path pathLength="1" d="M${px[11][0]-4} 28H${px[11][0]+4}"/>`:'';
   return DSG[ch]=`<svg class="dsg" viewBox="-1 0 22 30" aria-hidden="true"><path pathLength="1" d="${d}"/>${extra}</svg>`;}
 function DS(txt){return '<span class="ds" aria-hidden="true">'+String(txt).toUpperCase().split(' ').map(w=>`<span class="dsw">${[...w].map(dsGlyph).join('')}</span>`).join('')+'</span>';}
-$('#dsleg').innerHTML=DS('The vault opens')+'<em>Doomscript · translation: the vault opens 13 Dec</em>';
+if($('#dsleg'))$('#dsleg').innerHTML=DS('The vault opens')+'<em>Doomscript · translation: the vault opens 13 Dec</em>';
 
 // ---- Incursion: castles ----
 function castleSVG(id){const rnd=(()=>{let q=id.length*77+5;return()=>{q=(q*9301+49297)%233280;return q/233280;};})();
@@ -415,15 +415,17 @@ const INC=(function(){const sec=$('#incursion'),c=$('#incv'),x=c.getContext('2d'
 })();
 
 // problems — rotating 3D vault
-const ring=$('#ring3d');const nPS=CONFIG.problems.length||CONFIG.problemSlots;const MOBV=LITE&&innerWidth<820;if(MOBV){$('#problems').classList.add('mob');const si=$('.psinfo span:last-child');if(si)si.textContent='Swipe to browse';}
-const CW=innerWidth<700?210:clamp(innerWidth*.19,230,300),CH=CW*1.28,RR=Math.max(CW*1.12/(2*Math.tan(Math.PI/nPS)),CW*1.3);
+const ring=$('#ring3d');const nPS=CONFIG.problems.length||CONFIG.problemSlots;const MOBV=LITE&&innerWidth<820;if(MOBV){$('#problems').classList.add('mob');}
+const CW=innerWidth<700?240:clamp(innerWidth*.21,260,320),CH=CW*1.32,RR=Math.max(CW*1.12/(2*Math.tan(Math.PI/nPS)),CW*1.3);
 $('#problems').style.setProperty('--cw',CW+'px');$('#problems').style.setProperty('--ch',CH+'px');$('#pstot').textContent=pad(nPS);
 for(let i=0;i<nPS;i++){const p=CONFIG.problems[i];const w=document.createElement('div');w.className='pw';if(!RM&&!MOBV)w.style.transform=`rotateY(${i*360/nPS}deg) translateZ(${RR}px)`;
   const c=document.createElement('article');c.className='pc';c.dataset.tilt='';
-  c.innerHTML=p?`<div class="top"><span>PS-${pad(i+1)}</span><b>${p.track||'DECLASSIFIED'}</b></div><div><div class="dsl">${DS(p.title)}</div><div class="ttl">${p.title}</div><p class="desc">${p.desc||''}</p></div><div class="foot"><span>Mission ${pad(i+1)}</span><span>Open</span></div>`
+  c.innerHTML=p?`<div class="top"><span>PS-${pad(i+1)}</span><b>${p.track||'DECLASSIFIED'}</b></div><div><div class="ttl" data-final="${p.title}">${p.title}</div><p class="desc">${p.desc||''}</p></div><div class="foot"><span>Mission ${pad(i+1)}</span><span>Declassified</span></div>`
    :`<div class="top"><span>PS-${pad(i+1)}</span><span class="lock">Encrypted</span></div><div><div class="dsl">${DS('Classified')}</div><div class="ttl" data-final="CLASSIFIED">CLASSIFIED</div><div class="red"><i></i><i></i><i></i></div></div><div class="foot"><span>Unveils 13 Dec</span><span>Locked</span></div><div class="stamp">TOP SECRET</div>`;
   w.appendChild(c);ring.appendChild(w);
-  if(!p){const ttl=$('.ttl',c);c.addEventListener('pointerenter',()=>{scramble(ttl,'DECRYPTING…',.6);Snd.glitch();});c.addEventListener('pointerleave',()=>scramble(ttl,'CLASSIFIED',.5));c.addEventListener('click',()=>{Snd.zap();strike({power:.4,dist:.3});});}}
+  const ttl=$('.ttl',c);
+  if(p){c.addEventListener('pointerenter',()=>{if(ttl)scramble(ttl,p.title,.55);});}
+  else{c.addEventListener('pointerenter',()=>{scramble(ttl,'DECRYPTING…',.6);Snd.glitch();});c.addEventListener('pointerleave',()=>scramble(ttl,'CLASSIFIED',.5));c.addEventListener('click',()=>{Snd.zap();strike({power:.4,dist:.3});});}}
 
 // speakers
 const spl=$('#spl');const nSp=CONFIG.speakers.length||CONFIG.speakerSlots;const spData=[];
@@ -535,7 +537,11 @@ const tStart=new Date(CONFIG.start).getTime(),tUnv=new Date(CONFIG.unveil).getTi
 function parts(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];}
 function cd(){const a=parts(tStart-Date.now());$('#cdhero').textContent=a.map(pad).join(':');
   const b=parts(tUnv-Date.now());const L=['DAYS','HRS','MIN','SEC'];const box=$('#cdps');
-  if(tUnv-Date.now()<=0&&!CONFIG.problems.length){box.innerHTML='<div style="font-size:1.6rem;color:var(--g)">UNVEILED<br><span style="font:400 10px var(--mono);letter-spacing:.2em;color:var(--mut)">ADD PROBLEMS IN CONFIG</span></div>';return;}
+  if(tUnv-Date.now()<=0){
+    const sm=box.closest('.cdbox')?.querySelector('small');if(sm)sm.textContent='Vault Status';
+    if(box._k!=='done'){box._k='done';box.innerHTML='<div style="font-size:1.6rem;color:var(--g);align-items:flex-start">DECLASSIFIED<br><span style="font:400 10px var(--mono);letter-spacing:.2em;color:var(--mut)">12 PROBLEMS LIVE · PICK YOUR TIER</span></div>';}
+    return;
+  }
   if(box._k===undefined){box.innerHTML=b.map((v,i)=>`<div><span>${pad(v)}</span><em>${L[i]}</em></div>`).join('<span class="s">:</span>');box._k=1;}
   $$(':scope > div > span',box).forEach((s,i)=>s.textContent=pad(b[i]));}
 cd();setInterval(cd,1000);
@@ -673,7 +679,7 @@ function buildScroll(){
 
   // problems: staggered unlock from random order + tilt
   if(MOBV)(function vaultMob(){const N=nPS,r=$('#ring3d'),prev=$('#psPrev'),next=$('#psNext');let cur=-1,raf=0;const cards=$$('.pw');
-    const setI=i=>{if(i===cur)return;cur=i;cards.forEach((p,k)=>p.classList.toggle('front',k===i));$('#psidx').textContent=pad(i+1);const t=CONFIG.problems[i]?CONFIG.problems[i].title:'Classified';$('#psds').innerHTML=DS(t);$('#psen').textContent=t;if(prev)prev.disabled=i<=0;if(next)next.disabled=i>=N-1;};
+    const setI=i=>{if(i===cur)return;cur=i;cards.forEach((p,k)=>p.classList.toggle('front',k===i));$('#psidx').textContent=pad(i+1);const t=CONFIG.problems[i]?CONFIG.problems[i].title:'Classified';$('#psen').textContent=t;const ttl=$('.ttl',cards[i]);if(ttl&&!RM)scramble(ttl,ttl.dataset.final||t,.55);if(prev)prev.disabled=i<=0;if(next)next.disabled=i>=N-1;};
     const go=i=>{const c=cards[clamp(i,0,N-1)];if(!c)return;r.scrollTo({left:c.offsetLeft-(r.clientWidth-c.offsetWidth)/2,behavior:'smooth'});};
     prev?.addEventListener('click',()=>go(cur-1));
     next?.addEventListener('click',()=>go(cur+1));
@@ -682,7 +688,7 @@ function buildScroll(){
     ScrollTrigger.create({trigger:'#problems',start:'top 60%',end:'bottom 30%',onToggle:s=>{if(s.isActive&&entered){storm.tgt=1;strike({power:.6,dist:.3});}else storm.tgt=.7;}});
   })();
   else (function vault(){const N=nPS,st={i:-1};const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#problems',start:'top top',end:'+='+(N*55)+'%',pin:true,scrub:LITE?.35:.9,anticipatePin:1,
-      onUpdate:self=>{const i=Math.round(self.progress*(N-1));if(i!==st.i){st.i=i;$$('.pw').forEach((p,k)=>p.classList.toggle('front',k===i));$('#psidx').textContent=pad(i+1);{const t=CONFIG.problems[i]?CONFIG.problems[i].title:'Classified';$('#psds').innerHTML=DS(t);$('#psen').textContent=t;}if(entered){Snd.zap();Snd.whoosh(.5);}}},
+      onUpdate:self=>{const i=Math.round(self.progress*(N-1));if(i!==st.i){st.i=i;const pws=$$('.pw');pws.forEach((p,k)=>p.classList.toggle('front',k===i));$('#psidx').textContent=pad(i+1);const t=CONFIG.problems[i]?CONFIG.problems[i].title:'Classified';$('#psen').textContent=t;const ttl=$('.ttl',pws[i]);if(ttl&&!RM)scramble(ttl,ttl.dataset.final||t,.6);if(entered){Snd.zap();Snd.whoosh(.5);}}},
       onToggle:s=>{if(s.isActive&&entered){Snd.setStorm(1);storm.tgt=1;strike({power:.8,dist:.3});}else{storm.tgt=.7;}}}});
     gsap.set('#ring3d',{z:-RR,rotationX:-7,rotationY:0});
     tl.fromTo('#ring3d',{rotationY:0},{rotationY:-360*(N-1)/N,duration:1},0).fromTo('.psghost',{xPercent:-58},{xPercent:-42,duration:1},0);

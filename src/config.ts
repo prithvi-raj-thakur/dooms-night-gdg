@@ -8,8 +8,21 @@ export const CONFIG: any={
   googleFormUrl:'',                        // <- paste your Google Form link (submission)
   githubUrl:'https://github.com/',         // <- your GitHub org / submission repo
   heroVideo:'/videos/hero-seq-v2.mp4',
-  // Problem statements: leave [] until 13 Dec. Fill as {title:'', desc:'', track:''}
-  problems:[],
+  // Problem statements: 12 official challenges across 3 tiers
+  problems:[
+    {title:'AI-Based Mental Health Support',track:'Tier 1 · Earth 616',desc:'Mental health issues such as stress, anxiety, and emotional distress are increasingly common. Social stigma, lack of awareness, and limited access to support make early identification and assistance difficult.'},
+    {title:'AI-Based Smart Crop Recommendation System',track:'Tier 1 · Earth 616',desc:'Farmers struggle to select suitable crops due to changing weather conditions, soil variations, geographical factors, and unpredictable market demand, leading to reduced productivity and financial losses.'},
+    {title:'AI-Based Fake News Detector',track:'Tier 1 · Earth 616',desc:'The rapid spread of misinformation across digital platforms makes it difficult to distinguish authentic news from fabricated information, often leading to confusion and misleading public opinion.'},
+    {title:'AI-Based Intruder Detector',track:'Tier 1 · Earth 616',desc:'Traditional surveillance systems rely heavily on human monitoring, making it difficult to identify suspicious activities among large volumes of footage and distinguish potential threats from normal activities.'},
+    {title:'Prediction of System Failures',track:'Tier 2 · The Incursion',desc:'Machines and industrial infrastructure often exhibit warning signs before unexpected failures. Identifying these patterns in advance remains challenging, leading to costly downtime and operational disruptions.'},
+    {title:'Prediction of Planetary Collisions',track:'Tier 2 · The Incursion',desc:'Understanding the outcomes of collisions between planetary bodies is a complex scientific challenge. Mass, velocity, distance, and physical properties make accurate prediction and simulation difficult.'},
+    {title:'Satellite-Based Environmental Monitoring',track:'Tier 2 · The Incursion',desc:'Rapid urbanization, deforestation, and climate change are continuously transforming natural ecosystems. Monitoring these changes over large geographical areas using satellite data remains a major challenge.'},
+    {title:'Used EV Battery Health & Range Estimator',track:'Tier 2 · The Incursion',desc:'Second-hand EV buyers struggle to determine actual battery condition and remaining range. Degradation from usage, charging habits, age, and climate makes dashboard range estimates unreliable.'},
+    {title:'Autonomous Repo Bug-Auditor & Patch Agent',track:'Tier 3 · Doom’s Protocol',desc:'Identifying hidden bugs in unfamiliar codebases is time-consuming. Understanding root causes, reproducing errors, and ensuring fixes do not introduce new issues require extensive manual effort.'},
+    {title:'Real-Time Prompt Injection & Jailbreak Firewall',track:'Tier 3 · Doom’s Protocol',desc:'Public-facing AI applications face growing risks from prompt injections, system-prompt extraction, and jailbreak attempts. Detecting malicious instructions while allowing legitimate queries remains a major challenge.'},
+    {title:'Open-Source GitHub Issue Auto-Triage',track:'Tier 3 · Doom’s Protocol',desc:'Open-source maintainers struggle to manage large volumes of incoming GitHub issues. Manually categorizing bug reports, feature requests, docs issues, and determining priority delays resolution.'},
+    {title:'Multimodal Misinformation & Deepfake Detection',track:'Tier 3 · Doom’s Protocol',desc:'The increasing use of AI-generated content and manipulated images, videos, and text has made identifying misinformation difficult. Verifying authenticity across multiple media formats remains a major challenge.'}
+  ],
   problemSlots:12,                         // how many locked slots to show while unrevealed
   // Speakers: {name:'', role:'', img:''}. Placeholders are shown until real details exist.
   speakers:[],

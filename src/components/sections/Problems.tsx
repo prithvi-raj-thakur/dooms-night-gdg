@@ -17,7 +17,6 @@ export default function Problems() {
                 <span className="o">State</span>
                 <span className="gr">ments</span>
               </h2>
-              <div className="dsleg" id="dsleg"></div>
             </div>
             <div className="cdbox">
               <small>Declassification in</small>
@@ -46,10 +45,24 @@ export default function Problems() {
               </button>
             </div>
             <div className="dsc">
-              <div id="psds"></div>
               <span id="psen"></span>
             </div>
-            <span>Scroll to rotate the vault</span>
+            <div className="psdl">
+              <a
+                className="btn trace"
+                href="/Doomsnight_2026-Problem_Statements.pdf"
+                download="Doomsnight_2026-Problem_Statements.pdf"
+                data-magnetic
+              >
+                <span className="t">
+                  <b>Download PDF</b>
+                  <b>Download PDF</b>
+                </span>
+                <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                  <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
