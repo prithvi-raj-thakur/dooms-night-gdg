@@ -10,7 +10,7 @@ export const CONFIG: any={
   heroVideo:'/videos/hero-seq-v2.mp4',
   // Problem statements: leave [] until 13 Dec. Fill as {title:'', desc:'', track:''}
   problems:[],
-  problemSlots:12,                         // how many locked slots to show while unrevealed (10–15)
+  problemSlots:12,                         // how many locked slots to show while unrevealed
   // Speakers: {name:'', role:'', img:''}. Placeholders are shown until real details exist.
   speakers:[],
   speakerSlots:5,
@@ -35,7 +35,7 @@ export const CONFIG: any={
     {rank:'03',title:'Second Runner-up',reward:'To be announced',perks:[]}],
     extra:'Special track awards — to be announced'},
   // SPONSORS — add {name:'', logo:'path-or-url', url:''} to any tier. Empty slots show a placeholder.
-  sponsors:{org:[{name:'GDG on Campus NSEC',logo:'/gdg-nsec-logo.png',url:''}],title:[],comm:[{name:'Sourcify',logo:'/partners/sourcify.png',url:'https://linktr.ee/SourcifyIN'},{name:'HackerRank Campus Crew - AEC',logo:'/partners/hackerrank-aec.png',url:'https://www.linkedin.com/company/hackerrank-campus-crew-aec10/',showName:true},{name:'GDGC RCCIIT',logo:'/partners/gdgc-rcciit.png',url:'https://www.linkedin.com/company/gdgc-rcciit/'},{name:'C0DE Developers Community',logo:'/partners/c0de.png',url:'https://www.linkedin.com/company/c0de-developers-community/'},{name:'CTRL+Z Community',logo:'/partners/ctrlz.png',url:'https://www.linkedin.com/company/ctrlz-community/'},{name:'GDSC TECB',logo:'/partners/gdsc-tecb.png',url:'https://www.linkedin.com/company/google-developer-group-tiem/'},{name:'Hack The Day',logo:'/partners/hack-the-day.png',url:'https://www.linkedin.com/company/hack-the-day/'},{name:'GDG on Campus KGEC',logo:'/partners/gdg-kgec.png',url:'https://www.linkedin.com/company/gdgockgec/'},{name:'Byte Brigade',logo:'/partners/byte-brigade.png',url:'https://www.instagram.com/bytebrigade2026/'}]},
+  sponsors:{org:[{name:'GDG on Campus NSEC',logo:'/gdg-nsec-logo.png',url:''}],title:[],comm:[{name:'Sourcify',logo:'/partners/sourcify.png',url:'https://linktr.ee/SourcifyIN'},{name:'HackerRank Campus Crew - AEC',logo:'/partners/hackerrank-aec.png',url:'https://www.linkedin.com/company/hackerrank-campus-crew-aec10/',showName:true},{name:'GDGC RCCIIT',logo:'/partners/gdgc-rcciit.png',url:'https://www.linkedin.com/company/gdgc-rcciit/'},{name:'C0DE Developers Community',logo:'/partners/c0de.png',url:'https://www.linkedin.com/company/c0de-developers-community/'},{name:'CTRL+Z Community',logo:'/partners/ctrlz.png',url:'https://www.linkedin.com/company/ctrlz-community/'},{name:'GDSC TECB',logo:'/partners/gdsc-tecb.png',url:'https://www.linkedin.com/company/google-developer-group-tiem/'},{name:'Hack The Day',logo:'/partners/hack-the-day.png',url:'https://www.linkedin.com/company/hack-the-day/'},{name:'GDG on Campus KGEC',logo:'/partners/gdg-kgec.png',url:'https://www.linkedin.com/company/gdgockgec/'},{name:'Byte Brigade',logo:'/partners/byte-brigade.png',url:'https://www.instagram.com/bytebrigade2026/'},{name:'GDGC AEC',logo:'/partners/gdgc-aec.png',url:'https://www.linkedin.com/company/gdgcampusaec/'},{name:'GDSC BCREC',logo:'/partners/gdsc-bcrec.png',url:'https://www.linkedin.com/company/gdsc-bcrec/'}]},
   sponsorSlots:{org:1,title:3,comm:4},
   sponsorUrl:'',                           // <- link / mailto: for 'Become a Partner'
   archive:[
@@ -56,14 +56,14 @@ export const CONFIG: any={
   ],
   // Timeline copy. Days without confirmed details show TBA.
   timeline:[
-    {date:'13 DEC',lab:'Problem statements unveiled',img:'/videos/hero-poster-v2.jpg',d:'10–15 problem statements are declassified. Choose your mission.',key:1,st:'Pre-event'},
+    {date:'13 DEC',lab:'Problem statements unveiled',img:'/videos/hero-poster-v2.jpg',d:'12 problem statements are declassified. Choose your mission.',key:1,st:'Pre-event'},
     {date:'14 DEC',lab:'Day 01 // Ignition',img:'/story/panel-1.jpg',d:'DOOMSNIGHT begins. Teams lock in and the build starts.',key:1,st:'Start'},
-    {date:'15 DEC',lab:'Day 02 // Build',img:'/story/panel-2.jpg',d:'Details TBA.'},
-    {date:'16 DEC',lab:'Day 03 // Build',img:'/story/panel-3.jpg',d:'Details TBA.'},
-    {date:'17 DEC',lab:'Day 04 // Build',img:'/videos/char-cyclops-poster.jpg',d:'Details TBA.'},
-    {date:'18 DEC',lab:'Day 05 // Build',img:'/story/panel-5.jpg',d:'Details TBA.'},
-    {date:'19 DEC',lab:'Day 06 // Build',img:'/videos/char-gambit-poster.jpg',d:'Details TBA.'},
-    {date:'20 DEC',lab:'Day 07 // Final',img:'/videos/finale-poster.jpg',d:'DOOMSNIGHT concludes. Details TBA.',key:1,st:'Finale'}
+    {date:'15 DEC',lab:'Day 02 // Build',img:'/story/panel-2.jpg',d:'Speaker Session 1.'},
+    {date:'16 DEC',lab:'Day 03 // Build',img:'/story/panel-3.jpg',d:'Speaker Session 2.'},
+    {date:'17 DEC',lab:'Day 04 // Build',img:'/videos/char-cyclops-poster.jpg',d:'Speaker Session 3.'},
+    {date:'18 DEC',lab:'Day 05 // Build & Submission',img:'/story/panel-5.jpg',d:'Final submission. Top 30 teams will be selected.'},
+    {date:'19 DEC',lab:'Day 06 // Presentation',img:'/videos/char-gambit-poster.jpg',d:'Top 30 participants will present their projects.'},
+    {date:'20 DEC',lab:'Day 07 // Results & Closing',img:'/videos/finale-poster.jpg',d:'12 p.m. — Results announcement and Closing ceremony.',key:1,st:'Finale'}
   ],
   // Submission requirements — edit to match the official rules.
   steps:[

@@ -38,7 +38,7 @@ export default function About() {
               DOOMSNIGHT is a seven-day build event by GDG on Campus NSEC. The old systems are gone. You get a blank grid, a classified brief and a deadline.
             </p>
             <p className="lead">
-              Pick a problem. Assemble your crew. Ship something that works when everything else doesn't.
+              Pick a problem. Assemble your crew. Ship something that works when everything else doesn't. Beginner's Track also included.
             </p>
           </div>
           <div className="astats" id="astats">
@@ -51,7 +51,7 @@ export default function About() {
               </div>
             </div>
             <div className="stat">
-              <div className="n" data-count="15" data-pre="10–">0</div>
+              <div className="n" data-count="12">0</div>
               <div className="d">
                 Problem statements
                 <br />
