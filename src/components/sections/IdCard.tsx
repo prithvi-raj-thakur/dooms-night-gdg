@@ -335,9 +335,9 @@ export default function IdCard() {
     instagram: 'https://www.instagram.com/gdg.nsec?knvt=bGJ1emZ6d2pva2Z6',
   };
 
-  const xShareMessage = `I just forged my DOOMSNIGHT 2026 Operative ID as ${selected.name}! ⚡\nReady for the 7-day AI & ML build sprint (14–20 Dec) hosted by @gdgnsec.\n\nSuit up, forge your card & tag @gdgnsec!\n#DOOMSNIGHT #GDGoCNSEC #AIML #Hackathon`;
-  const linkedinShareMessage = `I just forged my DOOMSNIGHT 2026 Operative ID as ${selected.name}! ⚡\nReady for the 7-day AI & ML build sprint (14–20 Dec) hosted by GDG on Campus NSEC (@gdgnsec).\n\nSuit up & forge your card!\n#DOOMSNIGHT #GDGoCNSEC #AIML #Hackathon`;
-  const instaShareMessage = `I just forged my DOOMSNIGHT 2026 Operative ID as ${selected.name}! ⚡\nReady for the 7-day AI & ML build sprint (14–20 Dec) hosted by @gdg.nsec.\n\nSuit up, forge your card & tag @gdg.nsec!\n#DOOMSNIGHT #GDGoCNSEC #AIML #Hackathon`;
+  const xShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 AI & ML challenges. Dec 14–20 with @gdgnsec.\nThe world isn't ending. It's being rebuilt.\n\nForge your Operative ID Card: https://doomsnight.gdgnsec.xyz\n#DOOMSNIGHT #GDGoCNSEC #AIML #Hackathon`;
+  const linkedinShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 real-world AI & ML challenges. Dec 14–20, hosted by GDG on Campus NSEC (@gdgnsec).\nThe world isn't ending. It's being rebuilt.\n\nForge your own Operative ID Card: https://doomsnight.gdgnsec.xyz\n#DOOMSNIGHT #GDGoCNSEC #AIML #Hackathon`;
+  const instaShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 real-world AI & ML challenges. Dec 14–20 with @gdg.nsec.\nThe world isn't ending. It's being rebuilt.\n\nForge your own Operative ID Card: https://doomsnight.gdgnsec.xyz\n#DOOMSNIGHT #GDGoCNSEC #AIML #Hackathon`;
   const shareMessage = instaShareMessage;
 
   const handleCopyCaption = async () => {
