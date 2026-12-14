@@ -671,7 +671,7 @@ html.lite .fln .o{-webkit-text-stroke-width:1.4px}
 .stl{font:700 11px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .stl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.14)}
 .sgrid{display:grid;gap:clamp(10px,1.6vw,20px)}
-.sgrid.t1{grid-template-columns:1fr}.sgrid.t2{grid-template-columns:repeat(3,1fr)}.sgrid.t3{grid-template-columns:repeat(4,1fr)}
+.sgrid.t1{grid-template-columns:1fr}.sgrid.t2{grid-template-columns:repeat(3,1fr)}.sgrid.t3{grid-template-columns:repeat(5,1fr)}
 .slot{position:relative;display:flex;align-items:center;justify-content:center;padding:18px 22px;border:1px dashed rgba(255,255,255,.22);height:clamp(130px,22vh,210px);font:700 10px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);overflow:hidden;transition:border-color .4s,color .4s,background .4s}
 .sgrid.t1 .slot{height:clamp(150px,25vh,240px)}
 .slot:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.04)}
@@ -712,7 +712,7 @@ html.lite .fln .o{-webkit-text-stroke-width:1.4px}
 .slot.org img{max-width:90%;max-height:85%;object-fit:contain;filter:none}
 .scta{margin-top:clamp(36px,6vh,70px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .scta span{font:400 11px var(--mono);letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
-@media (max-width:820px){.pzg{grid-template-columns:1fr}.pt,.pt.big{min-height:0}.pzg .pt.big{order:-1}.sgrid.t2{grid-template-columns:1fr 1fr}.sgrid.t3{grid-template-columns:1fr 1fr}.pzx{font-size:10px}}
+@media (max-width:820px){.pzg{grid-template-columns:1fr}.pt,.pt.big{min-height:0}.pzg .pt.big{order:-1}.sgrid.t2{grid-template-columns:1fr 1fr}.sgrid.t3{grid-template-columns:repeat(3,1fr)}.sgrid.t3 .slot{height:clamp(100px,16vh,140px);padding:10px 12px}.pzx{font-size:10px}}
 .links{gap:0}.links a{padding:10px clamp(6px,.8vw,12px);letter-spacing:.12em;font-size:10px}.logo{white-space:nowrap;font-size:clamp(20px,1.8vw,26px)}
 @media (max-width:1380px){.links{display:none}}
 @media (max-width:820px){.jgl{grid-template-columns:repeat(2,1fr)}.jn{font-size:1.25rem}}

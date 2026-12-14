@@ -444,12 +444,11 @@ for(let i=0;i<nSp;i++){const s=CONFIG.speakers[i]||{name:'To Be Revealed',role:'
   const pz=CONFIG.prizes;$('#pzpool').textContent=pz.pool;let t=pz.tiers.slice();if(t.length===3)t=[t[1],t[0],t[2]];
   t.forEach(x=>{const e=document.createElement('article');e.className='pt'+(x.rank==='01'?' big':'');e.innerHTML=`<span class="rk">${x.rank}</span><h3>${x.title}</h3><div class="rw">${x.reward}</div><ul>${(x.perks&&x.perks.length?x.perks:['Details revealed soon']).map(p=>`<li>— ${p}</li>`).join('')}</ul>`;$('#pzg').appendChild(e);});
   $('#pzx').innerHTML=`<span>${pz.extra||''}</span><span>14—20 Dec 2026</span>`;
-  const st=$('#stiers');[['Organizers','org','t1'],['Sponsors','title','t2'],['Community Partners','comm','t3']].forEach(([lab,k,cls])=>{
+  const st=$('#stiers');[['Organizers','org','t1'],['Platform Partner','platform','t1'],['Sponsors','title','t2'],['Community Partners','comm','t3']].forEach(([lab,k,cls])=>{
     const n=Math.max((CONFIG.sponsors[k]||[]).length,CONFIG.sponsorSlots[k]||0);if(!n)return;const w=document.createElement('div');
     w.innerHTML=`<div class="stl">${lab}</div><div class="sgrid ${cls}"></div>`;const g=$('.sgrid',w);
     for(let i=0;i<n;i++){const sp=(CONFIG.sponsors[k]||[])[i];const d=document.createElement(sp&&sp.url?'a':'div');d.className='slot'+(k==='org'?' org':'')+(sp&&sp.showName?' named':'')+(sp&&sp.compact?' compact':'');if(sp&&sp.url){d.href=sp.url;d.target='_blank';d.rel='noopener';}
       d.innerHTML=sp?(sp.logo?`<img loading="lazy" src="${sp.logo}" alt="${sp.name||''}">${sp.showName&&sp.name?`<span class="sname">${sp.name}</span>`:''}`:sp.name):'To Be Announced';g.appendChild(d);}
-    if(k==='comm')w.insertAdjacentHTML('beforeend','<div class="smore">More to be revealed</div>');
     st.appendChild(w);});
   const jh=()=>{const p=$('.jp');if(p)p.style.setProperty('--jh',p.clientHeight+'px');};jh();addEventListener('resize',jh);})();
 
