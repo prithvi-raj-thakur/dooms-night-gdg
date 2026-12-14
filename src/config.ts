@@ -70,13 +70,13 @@ export const CONFIG: any={
   // Timeline copy. Days without confirmed details show TBA.
   timeline:[
     {date:'13 DEC',lab:'Problem statements unveiled',img:'/videos/hero-poster-v2.jpg',d:'12 problem statements are declassified. Choose your mission.',key:1,st:'Pre-event'},
-    {date:'14 DEC',lab:'Day 01 // Ignition',img:'/story/panel-1.jpg',d:'DOOMSNIGHT begins. Teams lock in and the build starts.',key:1,st:'Start'},
-    {date:'15 DEC',lab:'Day 02 // Build',img:'/story/panel-2.jpg',d:'Speaker Session 1.'},
-    {date:'16 DEC',lab:'Day 03 // Build',img:'/story/panel-3.jpg',d:'Speaker Session 2.'},
-    {date:'17 DEC',lab:'Day 04 // Build',img:'/videos/char-cyclops-poster.jpg',d:'Speaker Session 3.'},
-    {date:'18 DEC',lab:'Day 05 // Build & Submission',img:'/story/panel-5.jpg',d:'Final submission. Top 30 teams will be selected.'},
-    {date:'19 DEC',lab:'Day 06 // Presentation',img:'/videos/char-gambit-poster.jpg',d:'Top 30 participants will present their projects.'},
-    {date:'20 DEC',lab:'Day 07 // Results & Closing',img:'/videos/finale-poster.jpg',d:'12 p.m. — Results announcement and Closing ceremony.',key:1,st:'Finale'}
+    {date:'14 DEC',lab:'Day 01 // The Zeroth Hour',img:'/story/panel-1.jpg',d:'7:00 PM IST (Google Meet) — Welcome Session, Opening Ceremony & project briefing. Problem statements go live.',key:1,st:'Start'},
+    {date:'15 DEC',lab:'Day 02 // Echoes of Doom Pt. 1',img:'/story/panel-2.jpg',d:'7:00 PM IST — Speaker Session 1. Learn core AI & ML concepts and carry them into your build.'},
+    {date:'16 DEC',lab:'Day 03 // The Survival Guide',img:'/story/panel-3.jpg',d:'Evening — Speaker Session 2 & 2-hour live mentoring block to work through project blockers.'},
+    {date:'17 DEC',lab:'Day 04 // Echoes of Doom Pt. 2',img:'/videos/char-cyclops-poster.jpg',d:'7:30 PM IST — Speaker Session 3. Practical guidance on turning your project into a focused demo.'},
+    {date:'18 DEC',lab:'Day 05 // Submission & Screening',img:'/story/panel-5.jpg',d:'7:00–9:00 PM IST — Final GitHub submissions verified & 1st Screening. Top 30 teams qualify.'},
+    {date:'19 DEC',lab:'Day 06 // The Last Stand',img:'/videos/char-gambit-poster.jpg',d:'Live Presentation (Google Meet) — Top 30 teams present their projects (8-min demo + 2-min Q&A).'},
+    {date:'20 DEC',lab:'Day 07 // The End Game',img:'/videos/finale-poster.jpg',d:'12:00 PM IST — Results announcement and Closing ceremony.',key:1,st:'Finale'}
   ],
   // Submission requirements — edit to match the official rules.
   steps:[

@@ -46,6 +46,7 @@ export default function Footer() {
             <h5>Link</h5>
             <a data-act="github" href="#">GitHub</a>
             <a data-act="form" href="#">Google Form</a>
+            <a href="/Doomsnight-2026-Booklet.pdf" download="Doomsnight-2026-Booklet.pdf">Download Brochure</a>
             <a href="#hero" data-go="#hero">Back to top ↑</a>
           </div>
         </div>

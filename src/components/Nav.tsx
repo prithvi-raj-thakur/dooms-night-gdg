@@ -20,6 +20,8 @@ export default function Nav() {
           {' '}
           <a href="#faq" data-go="#faq" data-scr data-snd>FAQ</a>
           {' '}
+          <a href="/Doomsnight-2026-Booklet.pdf" download="Doomsnight-2026-Booklet.pdf" data-scr data-snd>Brochure</a>
+          {' '}
           <span className="ind" id="ind"></span>
         </nav>
         <div className="nr">
@@ -73,6 +75,10 @@ export default function Nav() {
         {' '}
         <a className="ml" href="#faq" data-go="#faq">
           <span>FAQ</span>
+        </a>
+        {' '}
+        <a className="ml" href="/Doomsnight-2026-Booklet.pdf" download="Doomsnight-2026-Booklet.pdf">
+          <span>Brochure</span>
         </a>
         <div className="mf">GDG ON CAMPUS NSEC // 14–20 DEC 2026</div>
       </div>

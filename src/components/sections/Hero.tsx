@@ -100,6 +100,16 @@ export default function Hero() {
                   <b>Explore the Event</b>
                 </span>
               </a>
+              {' '}
+              <a className="btn trace" href="/Doomsnight-2026-Booklet.pdf" download="Doomsnight-2026-Booklet.pdf" data-magnetic>
+                <span className="t">
+                  <b>Download Brochure</b>
+                  <b>Download Brochure</b>
+                </span>
+                <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                  <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
