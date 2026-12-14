@@ -20,6 +20,8 @@ export default function Nav() {
           {' '}
           <a href="#faq" data-go="#faq" data-scr data-snd>FAQ</a>
           {' '}
+          <a href="#id-card" data-go="#id-card" data-scr data-snd>ID Card</a>
+          {' '}
           <a href="/Doomsnight-2026-Booklet.pdf" download="Doomsnight-2026-Booklet.pdf" data-scr data-snd>Brochure</a>
           {' '}
           <span className="ind" id="ind"></span>
@@ -75,6 +77,10 @@ export default function Nav() {
         {' '}
         <a className="ml" href="#faq" data-go="#faq">
           <span>FAQ</span>
+        </a>
+        {' '}
+        <a className="ml" href="#id-card" data-go="#id-card">
+          <span>ID Card</span>
         </a>
         {' '}
         <a className="ml" href="/Doomsnight-2026-Booklet.pdf" download="Doomsnight-2026-Booklet.pdf">

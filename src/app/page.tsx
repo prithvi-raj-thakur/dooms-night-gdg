@@ -4,6 +4,7 @@ import Nav from '@/components/Nav';
 import Hud from '@/components/Hud';
 import Footer from '@/components/Footer';
 import DoomsNight from '@/components/DoomsNight';
+import IdCardPopup from '@/components/IdCardPopup';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Archive from '@/components/sections/Archive';
@@ -19,6 +20,7 @@ import Prizes from '@/components/sections/Prizes';
 import Sponsors from '@/components/sections/Sponsors';
 import Submission from '@/components/sections/Submission';
 import Faq from '@/components/sections/Faq';
+import IdCard from '@/components/sections/IdCard';
 import Finale from '@/components/sections/Finale';
 
 export default function Page() {
@@ -44,9 +46,11 @@ export default function Page() {
         <Sponsors />
         <Submission />
         <Faq />
+        <IdCard />
         <Finale />
       </main>
       <Footer />
+      <IdCardPopup />
       <DoomsNight />
     </>
   );
