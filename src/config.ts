@@ -24,8 +24,13 @@ export const CONFIG: any={
     {title:'Multimodal Misinformation & Deepfake Detection',track:'Tier 3 · Doom’s Protocol',desc:'The increasing use of AI-generated content and manipulated images, videos, and text has made identifying misinformation difficult. Verifying authenticity across multiple media formats remains a major challenge.'}
   ],
   problemSlots:12,                         // how many locked slots to show while unrevealed
-  // Speakers: {name:'', role:'', img:''}. Placeholders are shown until real details exist.
-  speakers:[],
+  // Speakers: {name:'', role:'', img:'', url:''}. Placeholders are shown until real details exist.
+  speakers:[
+    {name:'Suryanshu Paul',role:'Speaker',img:'/speakers/suryanshu-paul.jpg',url:'https://www.linkedin.com/in/suryanshu-paul-2aa003253/'},
+    {name:'Shivay Lamba',role:'Speaker',img:'/speakers/shivay-lamba.png',url:'https://www.linkedin.com/in/shivaylamba/'},
+    {name:'Kathank Raithatha',role:'Speaker',img:'/speakers/kathank-raithatha.jpg',url:'https://www.linkedin.com/in/kathank'},
+    {name:'Jay Thakkar',role:'Speaker · aka Jammy Thakkar',img:'/speakers/jay-thakkar.jpg',url:'https://www.linkedin.com/in/akajammythakkar/'}
+  ],
   speakerSlots:5,
   // Mentors in the network. domains = areas they cover. PLACEHOLDER labels — edit freely.
   mentors:['Mentor 01','Mentor 02','Mentor 03','Mentor 04','Mentor 05','Mentor 06'],
@@ -38,8 +43,13 @@ export const CONFIG: any={
     {name:'Design & UX',w:15,d:'Clarity, polish and usability.'},
     {name:'Presentation',w:15,d:'How well the team tells the story.'}
   ],
-  // JUDGES — {name:'', role:'', org:'', img:''}. Placeholders show until you fill this in.
-  judges:[],
+  // JUDGES — {name:'', role:'', org:'', img:'', url:''}. Placeholders show until you fill this in.
+  judges:[
+    {name:'Soumyadeep Bhowmik',role:'Judge',org:'',img:'/judges/soumyadeep-bhowmik.jpg',url:'https://www.linkedin.com/in/soumyadeep-bhowmik-87b318317/'},
+    {name:'Arpan Chowdhury',role:'Judge',org:'',img:'/judges/arpan-chowdhury.jpg',url:'https://www.linkedin.com/in/arpan-chowdhury-775294251/'},
+    {name:'Abhay Nath',role:'Judge',org:'',img:'/judges/abhay-nath.jpg',url:'https://www.linkedin.com/in/abhaynath001/'},
+    {name:'Souradip Pal',role:'Judge',org:'',img:'/judges/souradip-pal.jpg',url:'https://www.linkedin.com/in/souradip-pal-codes/'}
+  ],
   judgeSlots:4,
   // PRIZES — PLACEHOLDER. Replace pool/rewards/perks with the official details.
   prizes:{pool:'TBA',tiers:[

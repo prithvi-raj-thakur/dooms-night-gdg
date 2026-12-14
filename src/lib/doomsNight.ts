@@ -433,14 +433,17 @@ const SIL=`<svg viewBox="0 0 100 130" fill="none" stroke="#39ff14" stroke-width=
 for(let i=0;i<nSp;i++){const s=CONFIG.speakers[i]||{name:'To Be Revealed',role:'Classified',img:''};spData.push(s);
   const row=document.createElement('article');row.className='sp';row.dataset.i=i;
   const pic=`<div class="pic">${s.img?`<img loading="lazy" src="${s.img}" alt="${s.name}">`:`<div class="ph">${SIL}</div>`}<div class="cap"><span>SPK-${pad(i+1)}</span><span>${s.img?'ID OK':'PENDING'}</span></div></div>`;
-  row.innerHTML=`<span class="ix">${pad(i+1)}</span><div><div class="nm">${[...s.name.toUpperCase()].map(ch=>`<span>${ch===' '?'&nbsp;':ch}</span>`).join('')}</div><div class="inl">${pic}</div></div><div class="rl"><b>${s.role}</b>Speaker ${pad(i+1)}</div>`;
+  row.innerHTML=`<span class="ix">${pad(i+1)}</span><div><div class="nm">${[...s.name.toUpperCase()].map(ch=>`<span>${ch===' '?'&nbsp;':ch}</span>`).join('')}</div><div class="inl">${pic}</div></div><div class="rl"><b>${s.role}</b>${s.url?'LinkedIn ↗':'Speaker '+pad(i+1)}</div>`;
+  if(s.url){row.style.cursor='pointer';row.addEventListener('click',()=>window.open(s.url,'_blank','noopener,noreferrer'));}
   spl.appendChild(row);row._pic=pic;}
 
 // judges / prizes / sponsors
 (function(){const jgl=$('#jgl'),nJ=CONFIG.judges.length||CONFIG.judgeSlots;
   for(let i=0;i<nJ;i++){const j=CONFIG.judges[i]||{name:'To Be Announced',role:'Panel · Classified',org:'',img:''};
     const a=document.createElement('article');a.className='jg';
-    a.innerHTML=`<div class="jp">${j.img?`<img loading="lazy" src="${j.img}" alt="${j.name}">`:SIL}<i class="scanl"></i><span class="jt">JDG-${pad(i+1)}</span></div><div class="jn">${j.name}</div><div class="jr">${j.role}${j.org?' · '+j.org:''}</div>`;jgl.appendChild(a);}
+    a.innerHTML=`<div class="jp">${j.img?`<img loading="lazy" src="${j.img}" alt="${j.name}">`:SIL}<i class="scanl"></i></div><div class="jn">${j.name}</div><div class="jr">${j.role}${j.org?' · '+j.org:''}${j.url?' · LinkedIn ↗':''}</div>`;
+    if(j.url){a.style.cursor='pointer';a.addEventListener('click',()=>window.open(j.url,'_blank','noopener,noreferrer'));}
+    jgl.appendChild(a);}
   const pz=CONFIG.prizes;$('#pzpool').textContent=pz.pool;let t=pz.tiers.slice();if(t.length===3)t=[t[1],t[0],t[2]];
   t.forEach(x=>{const e=document.createElement('article');e.className='pt'+(x.rank==='01'?' big':'');e.innerHTML=`<span class="rk">${x.rank}</span><h3>${x.title}</h3><div class="rw">${x.reward}</div><ul>${(x.perks&&x.perks.length?x.perks:['Details revealed soon']).map(p=>`<li>— ${p}</li>`).join('')}</ul>`;$('#pzg').appendChild(e);});
   $('#pzx').innerHTML=`<span>${pz.extra||''}</span><span>14—20 Dec 2026</span>`;
@@ -791,7 +794,7 @@ const lines=['> INITIALISING DOOMS_NIGHT.SYS','> SCANNING FOR SURVIVORS ........
 function runBoot(){const tl=gsap.timeline();const out=[];const pc={v:0};
   tl.to(pc,{v:100,duration:RM?.4:3.2,ease:'power1.inOut',onUpdate(){$('#lpct').textContent=String(Math.round(pc.v)).padStart(3,'0')+'%';gsap.set('#lbar',{scaleX:pc.v/100});}},0);
   lines.forEach((l,i)=>tl.add(()=>{out.push(l);boot.innerHTML=out.map((x,k)=>`<div class="${k<out.length-2?'dim':''}">${x}</div>`).join('')+'<i></i>';},RM?0:i*.4));
-  tl.to('#gate',{opacity:1,y:0,duration:.8,ease:'expo.out',onStart:()=>$('#gate').classList.add('on')},RM?.4:3.3);
+  tl.to('#gate',{opacity:1,y:0,duration:.8,ease:'expo.out',onStart:()=>$('#gate')?.classList.add('on')},RM?.4:3.3);
   gsap.set('#gate',{y:20});}
 // initial hidden states for hero (set before reveal)
 if(!RM){gsap.set('#mega .sp1',{yPercent:120,rotateX:-60,transformOrigin:'50% 100%'});gsap.set('#htop span',{opacity:0,y:-14});gsap.set('#hh',{opacity:0});gsap.set('#hcta .btn',{opacity:0,y:30,scale:.9});gsap.set('#hbg',{scale:1.5,filter:'brightness(.2)'});gsap.set(['.clock','.cue'],{opacity:0});gsap.set('#hud',{opacity:0});}
@@ -802,8 +805,8 @@ function enter(sound){
   Snd.hit();Snd.riser(1.8);Snd.setMode('war');
   const tl=gsap.timeline();
   tl.to('#flash',{opacity:.9,duration:.12,ease:'power4.out'}).to('#flash',{opacity:0,duration:.8,ease:'power2.out'},'>');
-  tl.to('#loader',{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut',onComplete:()=>{$('#loader').remove();document.body.classList.remove('locked');lenis&&lenis.start();ScrollTrigger.refresh();}},.15);
-  if(RM){gsap.set(['#nav','#hud'],{y:0,opacity:1});$('#mega').classList.add('live');return;}
+  tl.to('#loader',{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut',onComplete:()=>{$('#loader')?.remove();document.body.classList.remove('locked');lenis&&lenis.start();ScrollTrigger.refresh();}},.15);
+  if(RM){gsap.set(['#nav','#hud'],{y:0,opacity:1});$('#mega')?.classList.add('live');return;}
   const split_hh=split($('#hh'),false);gsap.set(split_hh,{yPercent:115});gsap.set('#hh',{opacity:1});
   tl.to('#hbg',{scale:1,filter:'brightness(1)',duration:2.8,ease:'expo.out'},.4)
     .add(()=>{setTimeout(()=>strike({power:.6,dist:.5}),700);setTimeout(()=>strike({power:.9,dist:.2}),1500);},.9)
@@ -811,7 +814,7 @@ function enter(sound){
     .to('#htop span',{opacity:1,y:0,duration:1,stagger:.15,ease:'expo.out'},.9)
     .to('#mega .ln:nth-child(1) .sp1',{yPercent:0,rotateX:0,duration:1.3,ease:'expo.out',onStart:()=>{strike({power:1,dist:.1});Snd.boom();}},.8)
     .to('#mega .ln:nth-child(2) .sp1',{yPercent:0,rotateX:0,duration:1.3,ease:'expo.out',onStart:()=>Snd.hit()},1.05)
-    .add(()=>{$('#mega').classList.add('live');},2.1)
+    .add(()=>{$('#mega')?.classList.add('live');},2.1)
     .to(split_hh,{yPercent:0,duration:1.1,stagger:.06,ease:'expo.out'},1.7)
     .to('#hcta .btn',{opacity:1,y:0,scale:1,duration:1,stagger:.12,ease:'back.out(1.6)'},2.1)
     .to(['.clock','.cue','#hud'],{opacity:1,duration:1,ease:'power2.out'},2.3)
