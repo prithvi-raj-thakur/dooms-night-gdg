@@ -332,11 +332,12 @@ export default function IdCard() {
   const SOCIALS = {
     x: 'https://x.com/gdgnsec',
     linkedin: 'https://www.linkedin.com/company/gdgnsec/home/',
+    linkedinIndia: 'https://www.linkedin.com/company/gdgindia/',
     instagram: 'https://www.instagram.com/gdg.nsec?knvt=bGJ1emZ6d2pva2Z6',
   };
 
   const xShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 AI & ML challenges. Dec 14–20 with @gdgnsec.\nThe world isn't ending. It's being rebuilt.\n\nForge your Operative ID Card: https://doomsnight.gdgnsec.xyz/#id-card\n#DOOMSNIGHT #AIML #Hackathon`;
-  const linkedinShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 real-world AI & ML challenges. Dec 14–20, hosted by GDG on Campus NSEC (@gdgnsec).\nThe world isn't ending. It's being rebuilt.\n\nForge your own Operative ID Card: https://doomsnight.gdgnsec.xyz/#id-card\n#DOOMSNIGHT #AIML #Hackathon`;
+  const linkedinShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 real-world AI & ML challenges. Dec 14–20, hosted by GDG on Campus NSEC (@gdgnsec) & @gdgindia.\nThe world isn't ending. It's being rebuilt.\n\nForge your own Operative ID Card: https://doomsnight.gdgnsec.xyz/#id-card\n#DOOMSNIGHT #AIML #Hackathon`;
   const instaShareMessage = `The grid is going dark — and I just suited up as ${selected.name} for DOOMSNIGHT 2026! ⚡\n\n7 days. 12 real-world AI & ML challenges. Dec 14–20 with @gdg.nsec.\nThe world isn't ending. It's being rebuilt.\n\nForge your own Operative ID Card: https://doomsnight.gdgnsec.xyz/#id-card\n#DOOMSNIGHT #AIML #Hackathon`;
   const shareMessage = instaShareMessage;
 
@@ -437,7 +438,7 @@ export default function IdCard() {
     void prepareImageForPost();
     const url = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(linkedinShareMessage)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-    setStatus('Opened LinkedIn — press Ctrl+V to paste your ID Card (also saved to Downloads) and tag @gdgnsec!');
+    setStatus('Opened LinkedIn — press Ctrl+V to paste your ID Card (also saved to Downloads) and tag @gdgnsec & @gdgindia!');
   };
 
   const isPersonalized = Boolean(name.trim() && userImgEl);
@@ -666,6 +667,7 @@ export default function IdCard() {
               <span>TAG US:</span>
               <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer">IG @gdg.nsec ↗</a>
               <a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn @gdgnsec ↗</a>
+              <a href={SOCIALS.linkedinIndia} target="_blank" rel="noopener noreferrer">LinkedIn @gdgindia ↗</a>
               <a href={SOCIALS.x} target="_blank" rel="noopener noreferrer">X @gdgnsec ↗</a>
             </div>
           </div>
